@@ -58,6 +58,10 @@ export interface Capture {
   capturedAt: Date | null;
   /** Where the browser ended up, when the page redirected. */
   finalUrl: string | null;
+  /** The page's title, as the browser had it once the page had loaded. `null` when it has none. */
+  pageTitle: string | null;
+  /** The page's description meta tag, or its `og:description` when it has no other. */
+  pageDescription: string | null;
   /** Lowercase hex SHA-256 of the file. */
   mediaSha256: string | null;
   /**
@@ -92,6 +96,8 @@ export interface WireCapture {
   page_http_status?: number | null;
   captured_at?: string | null;
   final_url?: string | null;
+  page_title?: string | null;
+  page_description?: string | null;
   media_sha256?: string | null;
   download_url?: string | null;
   expires_at?: string | null;
@@ -141,6 +147,8 @@ export function parseCaptureFields(wire: WireCapture): CaptureFields {
     pageHttpStatus: wire.page_http_status ?? null,
     capturedAt: parseDate(wire.captured_at),
     finalUrl: wire.final_url ?? null,
+    pageTitle: wire.page_title ?? null,
+    pageDescription: wire.page_description ?? null,
     mediaSha256: wire.media_sha256 ?? null,
     expiresAt: parseDate(wire.expires_at),
     callbackUrl: wire.callback_url ?? null,
